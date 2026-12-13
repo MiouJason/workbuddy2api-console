@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">WB2API</title>
+  <desc id="desc">An interlocking W symbol representing WorkBuddy API routing.</desc>
+  <defs>
+    <linearGradient id="wb-bg" x1="72" y1="44" x2="442" y2="478" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#142B56"/>
+      <stop offset=".52" stop-color="#0A1A39"/>
+      <stop offset="1" stop-color="#061127"/>
+    </linearGradient>
+    <radialGradient id="wb-ambient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(168 92) rotate(51) scale(342 382)">
+      <stop stop-color="#3E68B0" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#3E68B0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wb-brand-left" x1="3" y1="5" x2="16" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79F4BD"/>
+      <stop offset=".55" stop-color="#39D9E7"/>
+      <stop offset="1" stop-color="#3875F6"/>
+    </linearGradient>
+    <linearGradient id="wb-brand-right" x1="9" y1="5.5" x2="21" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5CECC8"/>
+      <stop offset=".45" stop-color="#39D9E7"/>
+      <stop offset="1" stop-color="#3875F6"/>
+    </linearGradient>
+    <filter id="wb-shadow" x="-25%" y="-25%" width="150%" height="165%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy=".55" stdDeviation=".65" flood-color="#020817" flood-opacity=".35"/>
+    </filter>
+    <!-- Pure negative-space weave mask so underlying squircle gradient shows through seamlessly -->
+    <mask id="wb-weave-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <rect x="0" y="0" width="24" height="24" fill="#fff"/>
+      <path d="M 10.15 7.45 L 14.65 17.9 C 15.02 18.75 16.14 18.72 16.45 17.85 L 20.65 6.0" fill="none" stroke="#000" stroke-width="4.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#wb-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#wb-ambient)"/>
+  <rect x="16.75" y="16.75" width="478.5" height="478.5" rx="119.25" fill="none" stroke="#A5BFFF" stroke-opacity=".16" stroke-width="1.5"/>
+
+  <g transform="translate(52 52) scale(17)" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#wb-shadow)">
+    <!-- Left V ribbon with seamless masked weave gap -->
+    <path d="M 3.35 6.0 L 7.55 17.85 C 7.86 18.72 8.98 18.75 9.35 17.9 L 13.85 7.45" stroke="url(#wb-brand-left)" stroke-width="2.75" mask="url(#wb-weave-cut)"/>
+    <!-- Right V ribbon interlocking smoothly over the left ribbon -->
+    <path d="M 10.15 7.45 L 14.65 17.9 C 15.02 18.75 16.14 18.72 16.45 17.85 L 20.65 6.0" stroke="url(#wb-brand-right)" stroke-width="2.75"/>
+  </g>
+</svg>

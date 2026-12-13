@@ -1,0 +1,30 @@
+# WorkBuddy2API-Hub (Pure Go Standalone Gateway)
+# 构建并启动：docker compose up -d --build
+services:
+  wb-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: workbuddy2api-go:latest
+    container_name: wb-proxy
+    restart: unless-stopped
+    user: "${PUID:-0}:${PGID:-0}"
+    ports:
+      - "7863:7863"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=7863
+      # 固定 API Key，保障下游 sub2api / NewAPI 无缝连通
+      - API_KEY=${API_KEY:-change-me-to-your-secret-key}
+      - WB_PROXY_DEFAULT_REALM=cn
+      - WB_MAX_CONCURRENT_CHAT=1000
+      - WB_ACCOUNTS_DIR=/app/accounts
+      - WB_USAGE_DIR=/app/usage
+      - WB_WEB_DIST=/app/web/dist
+      - WB_DASHBOARD_HTML=/app/dashboard.html
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./accounts:/app/accounts
+      - ./usage:/app/usage
+      - ./web/dist:/app/web/dist:ro
+      - ./dashboard.html:/app/dashboard.html:ro

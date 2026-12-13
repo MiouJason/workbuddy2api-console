@@ -1,0 +1,48 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Account credentials, settings & backups (NEVER commit!)
+accounts/*
+!accounts/README.txt
+import/
+
+# Runtime usage logs, archives & media outputs (NEVER commit!)
+usage/*
+!usage/README.txt
+catalog/*
+!catalog/README.txt
+media/out/
+media/*.json
+media/*.json.tmp
+media/*.mp4
+logs/
+
+# Frontend local dependencies & caches
+web/node_modules/
+web/.vite/
+*.local
+
+# Build outputs, backups & temp files
+/wb-gateway
+*.bak
+*.bak.*
+*.corrupt-*
+*.tmp
+*.log
+*.zip
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+suite-logs/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.codebuddy/
+docker-compose.override.yml

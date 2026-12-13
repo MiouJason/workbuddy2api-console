@@ -1,0 +1,10 @@
+.git
+accounts
+usage
+import
+/wb-gateway
+web/node_modules
+*.bak
+*.log
+.env
+.env.*
